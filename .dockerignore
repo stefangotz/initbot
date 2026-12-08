@@ -30,6 +30,8 @@
 README.md
 dist/
 .claude/
+.buildx-cache/
+.buildx-cache-new/
 .github/
 **/.mypy_cache
 **/.pytest_cache

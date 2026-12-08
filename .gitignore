@@ -10,6 +10,8 @@ __pycache__
 dist
 package-lock.json
 build
+.buildx-cache/
+.buildx-cache-new/
 initbot.egg-info
 *.db
 *.db-shm

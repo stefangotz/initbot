@@ -181,7 +181,7 @@ jobs:
       - name: Cache Docker build layers
         uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
         with:
-          path: /tmp/.buildx-cache
+          path: .buildx-cache
           key: ${{ runner.os }}-buildx-${{ github.sha }}
           restore-keys: |
             ${{ runner.os }}-buildx-
@@ -199,12 +199,9 @@ jobs:
         run: find . -type f -name "*Dockerfile*" -exec uv run hadolint {} +
       - name: Build Docker images
         run: |
-          docker buildx bake -f docker-bake.hcl \
-            --allow=fs.read=/tmp/.buildx-cache/chat \
-            --allow=fs.read=/tmp/.buildx-cache/web \
-            --allow=fs.write=/tmp
-          rm -rf /tmp/.buildx-cache
-          mv /tmp/.buildx-cache-new /tmp/.buildx-cache
+          docker buildx bake -f docker-bake.hcl
+          rm -rf .buildx-cache
+          mv .buildx-cache-new .buildx-cache
       - name: "Trivy: scan initbot-chat"
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
